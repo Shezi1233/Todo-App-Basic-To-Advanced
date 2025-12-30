@@ -1,55 +1,77 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: [ALL_CAPS_IDENTIFIER] -> 1.0.0
+- List of modified principles:
+  - Extreme simplicity: Code samajhne aur extend karne mein 5 minute se zyada na lage.
+  - Zero crashes: Har possible wrong input gracefully handle ho.
+  - Console UX first: Clear formatting, emojis, Hindi/English mixed messages.
+  - Strict modularity: Har feature alag function mein, global state minimal.
+  - Pure in-memory: Data sirf runtime mein rahe.
+  - Future-ready: Data model extendable for Phase II/III.
+- Added sections: Core Standards, Phase I Constraints
+- Templates requiring updates:
+  - ✅ updated: .specify/templates/plan-template.md (checked logic/language)
+  - ✅ updated: .specify/templates/spec-template.md (checked requirements format)
+  - ✅ updated: .specify/templates/tasks-template.md (checked phases)
+- Follow-up TODOs: none
+-->
+
+# In-Memory Python Todo Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Extreme Simplicity
+Code MUST be readable and extendable within 5 minutes. Logic SHOULD be straightforward, avoiding complex abstractions or intricate patterns.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Zero Crashes
+System MUST handle all possible invalid inputs (empty strings, non-numbers, out-of-range choices) gracefully. User MUST receive friendly feedback instead of a stack trace.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Console UX First
+Interface MUST provide clear formatting, emojis, and a mix of Hindi/English for a "desi" feel. Feedback MUST be immediate and visually distinct.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Strict Modularity
+Every feature MUST reside in its own function. Global state MUST be kept minimal to ensure functions are predictable and testable.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Pure In-Memory
+Data MUST reside only in RAM during execution. No persistence (File I/O) is permitted in Phase I.
 
-### [PRINCIPLE_6_NAME]
+### VI. Future-Ready
+The data model MUST be designed to accommodate Phase II (persistence) and Phase III (advanced features) without requiring a complete rewrite.
 
+## Core Standards
 
-[PRINCIPLE__DESCRIPTION]
+### Technology Stack
+- **Python Version**: 3.8+
+- **Dependencies**: Standard library only (no external packages).
+- **Project Structure**: Single-file or minimal multi-file script as per complexity.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Data Management
+- **Primary Model**: List of dictionaries `{"id": int, "title": str, "completed": bool}`.
+- **ID Management**: Auto-incrementing integer IDs tracked via a global counter or sequence.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Code Quality
+- **Style**: PEP8 compliance, meaningful variable/function names.
+- **Documentation**: Inline comments required for logic; verbose docstrings are optional.
+- **Input Handling**: Use `.strip()` and `.lower()` for normalization. Use `try-except` for all type conversions.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Phase I Constraints
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- **Input/Output**: Strictly console-based (input/print).
+- **Scope**: No File I/O, JSON, or `datetime` modules in Phase I.
+- **Code Volume**: Target maximum ~200 lines for the entire application.
+- **Features**: Exactly 5 core features: Add, View, Update, Delete, Toggle Complete.
+- **Paradigm**: Procedural/Functional preferred; strictly no classes.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Amendment Process
+1. Propose changes via a PHR or issue.
+2. Update constitution with version bump.
+3. Propagate changes to templates and active specs.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Versioning Policy
+- **MAJOR**: Phase shifts or fundamental principle changes.
+- **MINOR**: New standards or expanded guidelines.
+- **PATCH**: Typos and minor clarifications.
+
+**Version**: 1.0.0 | **Ratified**: 2025-12-30 | **Last Amended**: 2025-12-30
